@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Managers in Action</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1209;
+    --cream: #f7f3ec;
+    --warm-mid: #e8e0d0;
+    --accent: #b5451b;
+    --accent-light: #e8856a;
+    --accent-pale: #f5ddd6;
+    --gold: #c9973a;
+    --gold-pale: #faf0db;
+    --teal: #1e6b6b;
+    --teal-pale: #d6eded;
+    --rule: #c8bfaf;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.75;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 60px 32px 100px;
+  }
+
+  /* ── Header ── */
+  .chapter-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(42px, 7vw, 72px);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .deck {
+    font-size: 20px;
+    font-weight: 300;
+    color: #5a4e3e;
+    border-left: 3px solid var(--accent);
+    padding-left: 18px;
+    margin: 24px 0 48px;
+    max-width: 560px;
+    font-style: italic;
+  }
+
+  hr.rule {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 48px 0;
+  }
+
+  /* ── Section headers ── */
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 56px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--rule);
+  }
+
+  p {
+    margin-bottom: 22px;
+    font-weight: 300;
+  }
+
+  /* ── Pull quote ── */
+  .pull-quote {
+    margin: 44px 0;
+    padding: 32px 36px;
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+  .pull-quote::before {
+    content: '\201C';
+    font-family: 'Playfair Display', serif;
+    font-size: 160px;
+    line-height: 1;
+    color: var(--accent);
+    opacity: .25;
+    position: absolute;
+    top: -16px;
+    left: 16px;
+    pointer-events: none;
+  }
+  .pull-quote p {
+    font-size: 20px;
+    font-style: italic;
+    font-weight: 300;
+    position: relative;
+    margin-bottom: 10px;
+    line-height: 1.6;
+  }
+  .pull-quote cite {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent-light);
+    font-style: normal;
+  }
+
+  /* ── Stat Cards ── */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    margin: 40px 0;
+  }
+
+  .stat-card {
+    background: white;
+    border: 1px solid var(--warm-mid);
+    border-radius: 6px;
+    padding: 28px 22px 22px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,.04);
+  }
+
+  .stat-card .number {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .stat-card .unit {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #7a6e5f;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .stat-card .label {
+    font-size: 14px;
+    line-height: 1.45;
+    color: #4a4035;
+  }
+
+  /* ── Time breakdown bar ── */
+  .time-block {
+    background: var(--gold-pale);
+    border: 1px solid #e0cfa0;
+    border-radius: 6px;
+    padding: 28px 28px 24px;
+    margin: 40px 0;
+  }
+
+  .time-block-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+  }
+
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+
+  .bar-label {
+    font-size: 14px;
+    width: 160px;
+    flex-shrink: 0;
+    color: #4a4035;
+  }
+
+  .bar-track {
+    flex: 1;
+    height: 18px;
+    background: #e8dfc8;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1s ease;
+  }
+
+  .bar-fill.gold  { background: var(--gold); }
+  .bar-fill.rust  { background: var(--accent); }
+  .bar-fill.teal  { background: var(--teal); }
+
+  .bar-pct {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    width: 38px;
+    text-align: right;
+    color: var(--ink);
+  }
+
+  .bar-note {
+    font-size: 12px;
+    font-style: italic;
+    color: #7a6e5f;
+    margin-top: 2px;
+    margin-bottom: 0;
+    padding-left: 174px;
+  }
+
+  /* ── Callout box ── */
+  .callout {
+    border-left: 4px solid var(--teal);
+    background: var(--teal-pale);
+    padding: 22px 26px;
+    border-radius: 0 6px 6px 0;
+    margin: 36px 0;
+  }
+
+  .callout-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+
+  .callout p {
+    font-size: 16px;
+    margin-bottom: 0;
+    color: #1a3535;
+  }
+
+  /* ── Conversation functions list ── */
+  .function-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin: 32px 0;
+  }
+
+  .function-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: white;
+    border: 1px solid var(--warm-mid);
+    border-radius: 5px;
+    padding: 14px 16px;
+    font-size: 15px;
+    color: #3a3025;
+  }
+
+  .function-item .icon {
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── Timeline / visual divider ── */
+  .section-intro {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 56px 0 24px;
+  }
+
+  .section-intro-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .section-intro-line {
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .section-intro-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* ── Mintzberg quote block ── */
+  .mintz-quote {
+    margin: 40px 0;
+    padding: 30px 32px;
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    background: white;
+    position: relative;
+  }
+
+  .mintz-quote::after {
+    content: 'Mintzberg';
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: var(--cream);
+    padding: 4px 12px;
+    position: absolute;
+    bottom: -1px;
+    right: 24px;
+    border-radius: 4px 4px 0 0;
+  }
+
+  .mintz-quote p {
+    font-size: 17px;
+    font-style: italic;
+    margin-bottom: 0;
+    color: #2a2015;
+    line-height: 1.7;
+  }
+
+  /* ── Footnotes ── */
+  .footnote {
+    font-size: 13px;
+    vertical-align: super;
+    font-family: 'DM Mono', monospace;
+    color: var(--accent);
+    margin-left: 1px;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    .bar-label { width: 110px; font-size: 12px; }
+    .bar-note  { padding-left: 124px; }
+    .pull-quote { padding: 24px 22px; }
+    .pull-quote p { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <p class="chapter-label">Management · Nature of Managerial Work</p>
+  <h1>Managers<br>in <em>Action</em></h1>
+
+  <p class="deck">Virtually every study of managers in action has found that they "switch frequently from task to task, changing their focus of attention to respond to issues as they arise, and engaging in a large volume of tasks of short duration."<span class="footnote">3</span></p>
+
+  <hr class="rule">
+
+  <!-- ── SECTION 1 : Mintzberg ── -->
+  <div class="section-intro">
+    <div class="section-intro-dot"></div>
+    <span class="section-intro-label">Finding 1 · Mintzberg</span>
+    <div class="section-intro-line"></div>
+  </div>
+
+  <p>Mintzberg observed CEOs on the job to get some idea of what they do and how they spend their time. He found, for instance, that they averaged 36 written and 16 verbal contacts per day, almost every one of them dealing with a distinct or different issue. Most of these activities were brief, lasting less than nine minutes.<span class="footnote">4</span></p>
+
+  <div class="stat-row">
+    <div class="stat-card">
+      <span class="number">36</span>
+      <span class="unit">per day</span>
+      <span class="label">Written contacts<br>per CEO</span>
+    </div>
+    <div class="stat-card">
+      <span class="number">16</span>
+      <span class="unit">per day</span>
+      <span class="label">Verbal contacts<br>per CEO</span>
+    </div>
+    <div class="stat-card">
+      <span class="number">&lt;9</span>
+      <span class="unit">minutes</span>
+      <span class="label">Duration of most<br>individual activities</span>
+    </div>
+  </div>
+
+  <!-- ── SECTION 2 : Kotter ── -->
+  <div class="section-intro">
+    <div class="section-intro-dot"></div>
+    <span class="section-intro-label">Finding 2 · Kotter</span>
+    <div class="section-intro-line"></div>
+  </div>
+
+  <p>Kotter studied a number of successful general managers over a five-year period and found that they spend most of their time with others, including subordinates, their bosses, and numerous people from outside the organization. Kotter's study found that the average manager spent just 25% of his time working alone, and that time was spent largely at home, on airplanes, or commuting. Few of them spent less than 70% of their time with others, and some spent up to 90% of their working time this way.<span class="footnote">5</span></p>
+
+  <div class="time-block">
+    <div class="time-block-title">How managers divide their time — Kotter</div>
+
+    <div class="bar-row">
+      <span class="bar-label">With others</span>
+      <div class="bar-track"><div class="bar-fill gold" style="width:75%"></div></div>
+      <span class="bar-pct">75%+</span>
+    </div>
+    <p class="bar-note">Range: 70% – 90% with others</p>
+
+    <div class="bar-row" style="margin-top:14px">
+      <span class="bar-label">Working alone</span>
+      <div class="bar-track"><div class="bar-fill rust" style="width:25%"></div></div>
+      <span class="bar-pct">25%</span>
+    </div>
+    <p class="bar-note">Largely at home, on airplanes, or commuting</p>
+  </div>
+
+  <p>Kotter also found that the breadth of topics in their discussions with others was extremely wide, with unimportant issues taking time alongside important business matters. His study revealed that managers rarely make "big decisions" during these conversations and rarely give orders in a traditional sense. They often react to others' initiatives and spend substantial amounts of time in unplanned activities that aren't on their calendars. He found that managers will spend most of their time with others in short, disjointed conversations.<span class="footnote">6</span></p>
+
+  <div class="pull-quote">
+    <p>"Discussions of a single question or issue rarely last more than ten minutes. It is not at all unusual for a general manager to cover ten unrelated topics in a five-minute conversation."</p>
+    <cite>— Kotter</cite>
+  </div>
+
+  <!-- ── SECTION 3 : Sproull ── -->
+  <div class="section-intro">
+    <div class="section-intro-dot"></div>
+    <span class="section-intro-label">Finding 3 · Sproull</span>
+    <div class="section-intro-line"></div>
+  </div>
+
+  <p>More recently, managers studied by Sproull showed similar patterns. During the course of a day, they engaged in 58 different activities with an average duration of just nine minutes.<span class="footnote">7</span></p>
+
+  <div class="stat-row">
+    <div class="stat-card">
+      <span class="number">58</span>
+      <span class="unit">per day</span>
+      <span class="label">Different activities<br>per manager</span>
+    </div>
+    <div class="stat-card">
+      <span class="number">9</span>
+      <span class="unit">minutes</span>
+      <span class="label">Average duration<br>per activity</span>
+    </div>
+  </div>
+
+  <!-- ── SECTION 4 : Stewart ── -->
+  <div class="section-intro">
+    <div class="section-intro-dot"></div>
+    <span class="section-intro-label">Finding 4 · Stewart</span>
+    <div class="section-intro-line"></div>
+  </div>
+
+  <p>Interruptions also appear to be a natural part of the job. Stewart found that the managers she studied could work uninterrupted for half an hour only nine times during the four weeks she studied them.<span class="footnote">8</span></p>
+
+  <div class="callout">
+    <p class="callout-label">Key insight</p>
+    <p>Managers, in fact, spend very little time by themselves. Contrary to the image offered by management textbooks, they are rarely alone drawing up plans or worrying about important decisions. Instead, they spend most of their time interacting with others—both inside and outside the organization. If casual interactions in hallways, phone conversations, one-on-one meetings, and larger group meetings are included, managers spend about two-thirds of their time with other people.<span class="footnote">9</span></p>
+  </div>
+
+  <div class="mintz-quote">
+    <p>"Unlike other workers, the manager does not leave the telephone or the meeting to get back to work. Rather, these contacts are his work."<span class="footnote">10</span></p>
+  </div>
+
+  <!-- ── SECTION 5 : Verbal work ── -->
+  <div class="section-intro">
+    <div class="section-intro-dot"></div>
+    <span class="section-intro-label">The Takeaway · Management is Conversation</span>
+    <div class="section-intro-line"></div>
+  </div>
+
+  <p>The interactive nature of management means that most management work is conversational.<span class="footnote">11</span> When managers are in action, they are talking and listening. Studies on the nature of managerial work indicate that managers spend about two-thirds to three-quarters of their time in verbal activity.<span class="footnote">12</span></p>
+
+  <div class="time-block">
+    <div class="time-block-title">Manager's time in verbal activity</div>
+    <div class="bar-row">
+      <span class="bar-label">Verbal activity</span>
+      <div class="bar-track"><div class="bar-fill teal" style="width:70%"></div></div>
+      <span class="bar-pct">⅔–¾</span>
+    </div>
+    <p class="bar-note">Talking, listening, conversing — this IS the work</p>
+  </div>
+
+  <p>These verbal conversations, according to Eccles and Nohria, are the means by which managers accomplish a wide range of critical functions:</p>
+
+  <div class="function-grid">
+    <div class="function-item"><span class="icon">📡</span>Gather information</div>
+    <div class="function-item"><span class="icon">🔭</span>Stay on top of things</div>
+    <div class="function-item"><span class="icon">🔍</span>Identify problems</div>
+    <div class="function-item"><span class="icon">🤝</span>Negotiate shared meanings</div>
+    <div class="function-item"><span class="icon">🗺️</span>Develop plans</div>
+    <div class="function-item"><span class="icon">🚀</span>Put things in motion</div>
+    <div class="function-item"><span class="icon">📢</span>Give orders</div>
+    <div class="function-item"><span class="icon">👑</span>Assert authority</div>
+    <div class="function-item"><span class="icon">🌱</span>Develop relationships</div>
+    <div class="function-item"><span class="icon">💬</span>Spread gossip</div>
+  </div>
+
+  <p>In short, they are what the manager's daily practice is all about. "Through other forms of talk, such as speeches and presentations," they write, "managers establish definitions and meanings for their own actions and give others a sense of what the organization is about, where it is at, and what it is up to."<span class="footnote">13</span></p>
+
+</div>
+</body>
+</html>
